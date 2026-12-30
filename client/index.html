@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>First run • Syncboard</title>
+    <meta
+      name="description"
+      content="A local collaborative canvas for shared plans."
+    />
+    <link rel="stylesheet" href="/main.css" />
+    <script type="module" src="/main.js"></script>
+  </head>
+  <body>
+    <header>
+      <strong><i data-lucide="layers"></i>syncboard</strong
+      ><b>First run workshop</b>
+      <button id="status" title="Toggle offline mode" disabled>
+        Connecting…
+      </button>
+      <div id="people"></div>
+      <span id="role"></span>
+      <button id="share" disabled><i data-lucide="link"></i>Share</button>
+    </header>
+    <main>
+      <div id="world">
+        <div id="items"></div>
+        <div id="peers"></div>
+      </div>
+    </main>
+    <nav class="panel">
+      <button id="select" title="Select (V)" class="active">
+        <i data-lucide="mouse-pointer-2"></i>
+      </button>
+      <button id="hand" title="Pan (H)"><i data-lucide="hand"></i></button>
+      <hr />
+      <button id="note" title="Add sticky (N)">
+        <i data-lucide="sticky-note"></i>
+      </button>
+      <button id="box" title="Add rectangle (R)">
+        <i data-lucide="square"></i>
+      </button>
+      <button id="circle" title="Add circle (C)">
+        <i data-lucide="circle"></i>
+      </button>
+    </nav>
+    <div id="inspect" class="panel" hidden>
+      <div id="colors"></div>
+      <hr />
+      <button id="edit" title="Edit text (Enter)">
+        <i data-lucide="pencil"></i>
+      </button>
+      <button id="front" title="Bring to front">
+        <i data-lucide="bring-to-front"></i>
+      </button>
+      <button id="back" title="Send backward to bottom">
+        <i data-lucide="send-to-back"></i>
+      </button>
+      <button id="delete" title="Delete"><i data-lucide="trash-2"></i></button>
+    </div>
+    <div id="zoom" class="panel">
+      <button id="minus" title="Zoom out"><i data-lucide="minus"></i></button
+      ><button id="fit" title="Fit board">100%</button
+      ><button id="plus" title="Zoom in"><i data-lucide="plus"></i></button>
+    </div>
+    <button id="help" title="How to use Syncboard" class="panel">
+      <i data-lucide="circle-help"></i>
+    </button>
+    <output hidden></output>
+    <dialog id="sharing">
+      <form method="dialog"><button>Close</button></form>
+      <h2>Share board</h2>
+      <p>Anyone with the link gets the selected access.</p>
+      <div id="links"></div>
+    </dialog>
+    <dialog id="guide">
+      <form method="dialog"><button>Close</button></form>
+      <h2>Board controls</h2>
+      <p>
+        Drag the background to pan. Scroll to zoom. Click the percentage to fit
+        everything.
+      </p>
+      <p>
+        Press N, R or C to add a sticky, rectangle or circle. Double-click an
+        item to edit. Enter saves, Shift+Enter adds a line, Esc cancels.
+      </p>
+      <p>
+        Use Share to open the same board in another window. Click the connection
+        status to work offline, then click it again to sync. Keep this tab open
+        until all changes are acknowledged.
+      </p>
+    </dialog>
+  </body>
+</html>
